@@ -3,7 +3,8 @@
 # Uses Homebrew's binary path, so `brew upgrade apfel` keeps working.
 # Undo: launchctl bootout gui/$(id -u)/com.peek.apfel && rm ~/Library/LaunchAgents/com.peek.apfel.plist
 set -e
-EXT_ID="jfjllmekaamcnijkmjocccgeeepbbggd"
+# Pass your extension ID as the first argument if you installed from the Chrome Web Store.
+EXT_ID="${1:-jfjllmekaamcnijkmjocccgeeepbbggd}"
 APFEL="$(brew --prefix)/opt/apfel/bin/apfel"
 PLIST="$HOME/Library/LaunchAgents/com.peek.apfel.plist"
 [ -x "$APFEL" ] || { echo "apfel not found. Run: brew install apfel"; exit 1; }
